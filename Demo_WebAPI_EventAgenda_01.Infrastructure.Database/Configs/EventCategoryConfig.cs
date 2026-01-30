@@ -18,13 +18,13 @@ namespace Demo_WebAPI_AgendaEvent_01.Infrastructure.Database.Configs
             // Tables
             builder.ToTable("Event_Category");
 
-            // Clef
+            // Clef primaire
 
             builder.HasKey(ec => ec.Id)
-            .HasName("PK_Event_Catgegories")
+            .HasName("PK_Event_Categories")
             .IsClustered();
 
-
+            // Clef étrangère
 
 
             // Colonnes
@@ -40,7 +40,7 @@ namespace Demo_WebAPI_AgendaEvent_01.Infrastructure.Database.Configs
             //Index
             builder.HasIndex(ec => ec.Name)
                 .IsUnique()
-                .HasDatabaseName("IDX_Event_Catgories__Name");
+                .HasDatabaseName("IDX_Event_Categories__Name");
          
 
         }

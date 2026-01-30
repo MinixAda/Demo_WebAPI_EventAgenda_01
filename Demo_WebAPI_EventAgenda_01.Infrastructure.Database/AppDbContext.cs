@@ -1,7 +1,9 @@
-﻿using Demo_WebAPI_EventAgenda_01.Domain.Models;
+﻿using Demo_WebAPI_AgendaEvent_01.Infrastructure.Database.Configs;
+using Demo_WebAPI_EventAgenda_01.Domain.Models;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
+using System.Reflection;
 using System.Text;
 
 namespace Demo_WebAPI_AgendaEvent_01.Infrastructure.Database
@@ -11,13 +13,24 @@ namespace Demo_WebAPI_AgendaEvent_01.Infrastructure.Database
 public class AppDbContext : DbContext
     {
 
-        // ensemble des tables 
+        // Ensemble des tables 
         public DbSet<AgendaEvent> AgendaEvents { get; set; }
 
         public DbSet <EventCategory> EventCategories { get; set; }
 
+        // Appliquer la configuration qui est dans les classes : AgendaEventConfig.cs et EventCategoryConfig.cs
+        // Chargement des classes qui implémentent "IEntityTypeConfiguration<>"
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {/*
+          * Ajout de toutes les configs à l'artisanale
+            modelBuilder.ApplyConfiguration(new AgendaEventConfig());
+            modelBuilder.ApplyConfiguration(new EventCategoryConfig()); */
+
+            // Ajout automatique de toutes les configs de l'assembly courante --> package
+            modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
 
 
+        }
 
     }
 }
