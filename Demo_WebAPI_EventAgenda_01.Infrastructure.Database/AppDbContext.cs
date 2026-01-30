@@ -18,7 +18,8 @@ public class AppDbContext : DbContext
 
         public DbSet <EventCategory> EventCategories { get; set; }
 
-
+        // Défnition du constructeur qui sera utilisé par l'injecttion de la dépendance
+        public AppDbContext(DbContextOptions options): base(options) { }
 
 
 
