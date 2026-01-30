@@ -18,6 +18,10 @@ public class AppDbContext : DbContext
 
         public DbSet <EventCategory> EventCategories { get; set; }
 
+
+
+
+
         // Appliquer la configuration qui est dans les classes : AgendaEventConfig.cs et EventCategoryConfig.cs
         // Chargement des classes qui implémentent "IEntityTypeConfiguration<>"
         protected override void OnModelCreating(ModelBuilder modelBuilder)
